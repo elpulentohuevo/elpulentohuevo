@@ -64,32 +64,6 @@
     .analytics-consent-actions button { flex: 1 1 135px; font: inherit; font-weight: 600; color: #1f2937; background: #f9fafb; border: 1px solid #9ca3af; border-radius: 8px; padding: 10px; cursor: pointer; }
     .analytics-consent-actions button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
     .analytics-settings { font: inherit; font-size: 13px; background: transparent; color: inherit; border: 0; text-decoration: underline; cursor: pointer; padding: 8px; }
-
-    /* Black Friday Pulento: estilos exclusivos de la oferta destacada */
-    .cyber-clock { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .45em; padding: .35em .8em; border-radius: 1em; background: #fff1f1; color: #991b1b; font-size: .875rem; font-weight: 700; margin: .6rem 0 0; }
-    .cyber-clock time { font-variant-numeric: tabular-nums; }
-    .cyber-offer-card [hidden] { display: none; }
-    .cyber-offer-card .cyber-subtitle { margin: 7px 0 0; color: #4b5563; font-size: 14px; font-weight: 750; }
-    .cyber-offer-card .cyber-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
-    .cyber-offer-card .cyber-option { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 15px 6px 4px; border-radius: 18px; border: 1px solid rgba(17,24,39,.08); background: rgba(249,250,251,.65); }
-    .cyber-offer-card .cyber-option h3 { margin: 0; font-size: 15px; font-weight: 950; text-transform: uppercase; color: var(--text); }
-    .cyber-offer-card .cyber-before { margin: 0; font-size: 13px; color: #64748b; font-weight: 700; }
-    .cyber-offer-card .hero-offer-price { margin: 0; font-size: clamp(28px, 5.8vw, 43px); letter-spacing: -1px; line-height: 1.05; }
-    .cyber-offer-card .cyber-discount { color: var(--accent2); font-size: 12px; font-weight: 850; }
-    .cyber-offer-card .hero-offer-button { width: 100%; box-sizing: border-box; padding: 10px 5px; margin-top: 5px; font-size: 13px; gap: 5px; min-height: 44px; }
-    .cyber-offer-card .hero-offer-button svg { width: 17px; height: 17px; }
-    .cyber-offer-card .cyber-conditions { width: 100%; border-top: 1px solid rgba(17,24,39,.10); padding-top: 13px; }
-    .cyber-offer-card .cyber-duration { margin: 0; color: var(--text); font-size: 14px; font-weight: 850; }
-    .cyber-offer-card .hero-offer-delivery { margin-top: 6px; }
-    @media (max-width: 560px) {
-      .cyber-offer-card .cyber-options { gap: 8px; }
-      .cyber-offer-card .cyber-option { padding: 12px 4px 5px; gap: 7px; }
-      .cyber-offer-card .hero-offer-price { font-size: clamp(25px, 7vw, 34px); }
-      .cyber-offer-card .hero-offer-button { font-size: 12px; gap: 4px; }
-    }
-    @media (max-width: 340px) {
-      .cyber-offer-card .cyber-options { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 
@@ -191,43 +165,26 @@
           💬 Pedir ahora por WhatsApp
         </a>
 
-        <article class="hero-offer-card cyber-offer-card" aria-labelledby="cyber-title">
-          <span class="hero-offer-badge">⚡ OFERTA BLACK FRIDAY ⚡</span>
-          <div class="hero-offer-info">
-            <h2 id="cyber-title">BLACK FRIDAY PULENTO</h2>
-            <p class="cyber-subtitle">3 bandejas · 90 huevos de campo</p>
-            <p class="cyber-clock">Termina en <time role="timer" datetime="2026-12-04T10:27:00-03:00">4 dic. a las 10:27</time></p>
-          </div>
-          <div class="cyber-options">
-            <div class="cyber-option">
-              <h3>Primera</h3>
-              <p class="cyber-before">Antes <s>$24.000</s></p>
-              <p class="hero-offer-price">$19.990</p>
-              <span class="cyber-discount">17% de descuento</span>
-              <a data-whatsapp-button="cyber_90_primera" class="btn hero-offer-button" href="https://wa.me/56958868848?text=Hola%2C%20quiero%20pedir%20la%20oferta%20BLACK%20FRIDAY%20PULENTO%20de%2090%20huevos%20Primera%20por%20%2419.990%20%F0%9F%98%8E%F0%9F%A5%9A" target="_blank" rel="noopener" aria-label="Pedir oferta Black Friday de 90 huevos Primera por $19.990">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-              <path d="M16.01 3.2A12.74 12.74 0 0 0 5.1 22.52L3.53 28.8l6.43-1.5A12.7 12.7 0 0 0 16 28.77h.01A12.78 12.78 0 0 0 16.01 3.2Zm7.5 18.02c-.32.9-1.86 1.7-2.6 1.8-.7.1-1.58.14-2.55-.16-.58-.18-1.33-.43-2.29-.84-4.03-1.74-6.66-5.8-6.86-6.07-.2-.27-1.64-2.18-1.64-4.16s1.04-2.95 1.41-3.36c.37-.4.82-.5 1.09-.5h.78c.25.01.59-.1.92.7.32.78 1.1 2.7 1.2 2.9.1.2.16.43.03.7-.12.27-.2.43-.4.66-.2.23-.43.52-.61.7-.2.2-.4.42-.17.82.23.4 1.02 1.68 2.2 2.72 1.51 1.35 2.78 1.77 3.18 1.97.4.2.64.17.87-.1.24-.26 1-1.16 1.27-1.56.27-.4.53-.33.9-.2.36.14 2.32 1.1 2.72 1.3.4.2.67.3.77.47.1.17.1.97-.22 1.87Z"/>
-            </svg>
-                Pedir Primera
-              </a>
+        <article class="hero-offer-card" aria-label="Oferta destacada 3 bandejas 90 huevos">
+          <span class="hero-offer-badge">OFERTA DESTACADA</span>
+          <div class="hero-offer-body">
+            <div class="hero-offer-info">
+              <h2>
+                <span class="hero-offer-title">3 bandejas 90 huevos extra</span>
+                <span class="hero-offer-color">(Hasta agotar stock)</span>
+              </h2>
             </div>
-            <div class="cyber-option">
-              <h3>Extra</h3>
-              <p class="cyber-before">Antes <s>$27.000</s></p>
-              <p class="hero-offer-price">$21.990</p>
-              <span class="cyber-discount">19% de descuento</span>
-              <a data-whatsapp-button="cyber_90_extra" class="btn hero-offer-button" href="https://wa.me/56958868848?text=Hola%2C%20quiero%20pedir%20la%20oferta%20BLACK%20FRIDAY%20PULENTO%20de%2090%20huevos%20Extra%20por%20%2421.990%20%F0%9F%98%8E%F0%9F%A5%9A" target="_blank" rel="noopener" aria-label="Pedir oferta Black Friday de 90 huevos Extra por $21.990">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-              <path d="M16.01 3.2A12.74 12.74 0 0 0 5.1 22.52L3.53 28.8l6.43-1.5A12.7 12.7 0 0 0 16 28.77h.01A12.78 12.78 0 0 0 16.01 3.2Zm7.5 18.02c-.32.9-1.86 1.7-2.6 1.8-.7.1-1.58.14-2.55-.16-.58-.18-1.33-.43-2.29-.84-4.03-1.74-6.66-5.8-6.86-6.07-.2-.27-1.64-2.18-1.64-4.16s1.04-2.95 1.41-3.36c.37-.4.82-.5 1.09-.5h.78c.25.01.59-.1.92.7.32.78 1.1 2.7 1.2 2.9.1.2.16.43.03.7-.12.27-.2.43-.4.66-.2.23-.43.52-.61.7-.2.2-.4.42-.17.82.23.4 1.02 1.68 2.2 2.72 1.51 1.35 2.78 1.77 3.18 1.97.4.2.64.17.87-.1.24-.26 1-1.16 1.27-1.56.27-.4.53-.33.9-.2.36.14 2.32 1.1 2.72 1.3.4.2.67.3.77.47.1.17.1.97-.22 1.87Z"/>
-            </svg>
-                Pedir Extra
-              </a>
+            <div class="hero-offer-price-box">
+              <div class="hero-offer-price">$27.000</div>
+              <p class="hero-offer-delivery">✔ Delivery $2.000</p>
             </div>
           </div>
-          <div class="cyber-conditions">
-            <p class="cyber-duration">Promoción sujeta a disponibilidad de stock.</p>
-            <p class="hero-offer-delivery">✔ Delivery $2.000</p>
-          </div>
+          <a data-whatsapp-button="oferta_90_extra" class="btn hero-offer-button" href="https://wa.me/56958868848?text=Hola%2C%20quiero%20pedir%20la%20oferta%20de%203%20bandejas%2090%20huevos%20por%20%2427.000%20%F0%9F%98%8E%F0%9F%A5%9A" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path d="M16.01 3.2A12.74 12.74 0 0 0 5.1 22.52L3.53 28.8l6.43-1.5A12.7 12.7 0 0 0 16 28.77h.01A12.78 12.78 0 0 0 16.01 3.2Zm7.5 18.02c-.32.9-1.86 1.7-2.6 1.8-.7.1-1.58.14-2.55-.16-.58-.18-1.33-.43-2.29-.84-4.03-1.74-6.66-5.8-6.86-6.07-.2-.27-1.64-2.18-1.64-4.16s1.04-2.95 1.41-3.36c.37-.4.82-.5 1.09-.5h.78c.25.01.59-.1.92.7.32.78 1.1 2.7 1.2 2.9.1.2.16.43.03.7-.12.27-.2.43-.4.66-.2.23-.43.52-.61.7-.2.2-.4.42-.17.82.23.4 1.02 1.68 2.2 2.72 1.51 1.35 2.78 1.77 3.18 1.97.4.2.64.17.87-.1.24-.26 1-1.16 1.27-1.56.27-.4.53-.33.9-.2.36.14 2.32 1.1 2.72 1.3.4.2.67.3.77.47.1.17.1.97-.22 1.87Z"/>
+            </svg>
+            Pedir oferta
+          </a>
         </article>
       </div>
     </section>
@@ -854,28 +811,6 @@
       testimonialsMediaTablet.addEventListener("change", handleResize);
     }
 
-  </script>
-  <script>
-    (() => {
-      const card = document.querySelector('.cyber-offer-card');
-      const clock = card.querySelector('time');
-      const deadline = Date.parse(clock.dateTime);
-      function updateCountdown() {
-        const remaining = Math.ceil((deadline - Date.now()) / 1000);
-        if (remaining <= 0) {
-          card.querySelector('.cyber-clock').textContent = 'Oferta finalizada';
-          card.querySelector('.cyber-options').hidden = true;
-          card.querySelector('.cyber-conditions').hidden = true;
-          return;
-        }
-        const hours = Math.floor(remaining / 3600);
-        const minutes = Math.floor(remaining / 60) % 60;
-        clock.textContent = [hours, minutes, remaining % 60]
-          .map(value => String(value).padStart(2, '0')).join(':');
-        setTimeout(updateCountdown, 1000);
-      }
-      updateCountdown();
-    })();
   </script>
 </body>
 </html>
