@@ -142,19 +142,19 @@
       <label for="people">Personas en casa</label>
       <div class="egg-step">
         <button type="button" aria-label="Quitar una persona">−</button>
-        <input type="number" id="people" min="1" max="100" value="4" inputmode="numeric" required>
+        <input type="number" id="people" min="0" max="100" value="0" inputmode="numeric" required>
         <button type="button" aria-label="Agregar una persona">+</button>
       </div>
       <label for="daily">Huevos por persona al día</label>
       <div class="egg-step">
         <button type="button" aria-label="Restar un huevo">−</button>
-        <input type="number" id="daily" min="1" max="30" value="2" inputmode="numeric" required>
+        <input type="number" id="daily" min="0" max="30" value="0" inputmode="numeric" required>
         <button type="button" aria-label="Sumar un huevo">+</button>
       </div>
       <fieldset><legend>¿Para cuántas semanas?</legend>
         <div class="egg-options">
-          <label><input type="radio" name="weeks" value="1" ><span>1</span></label>
-          <label><input type="radio" name="weeks" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="weeks" value="1" checked><span>1</span></label>
+          <label><input type="radio" name="weeks" value="2"><span>2</span></label>
           <label><input type="radio" name="weeks" value="3" ><span>3</span></label>
           <label><input type="radio" name="weeks" value="4" ><span>4</span></label>
         </div>
@@ -213,8 +213,10 @@
       input.nextElementSibling.disabled = input.valueAsNumber >= Number(input.max);
     }
     const invalid = [people,daily].find(input => !input.validity.valid);
-    if (invalid) {
-      find('#estimate').textContent = (invalid===people?'Personas':'Huevos por día')+': ingresa un número entero entre 1 y '+invalid.max+'.';
+    if (invalid || people.valueAsNumber === 0 || daily.valueAsNumber === 0) {
+      find('#estimate').textContent = invalid
+        ? (invalid === people ? 'Personas' : 'Huevos por día') + ': ingresa un número entero entre 0 y ' + invalid.max + '.'
+        : 'Indica cuántas personas hay en casa y cuántos huevos consume cada una al día.';
       for (const id of ['#first-price','#extra-price','#suggestion']) find(id).textContent = '';
       order.hidden = true;
       order.removeAttribute('href');
