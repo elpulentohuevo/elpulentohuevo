@@ -27,6 +27,31 @@
     .analytics-consent-actions button { flex: 1 1 135px; font: inherit; font-weight: 600; color: #1f2937; background: #f9fafb; border: 1px solid #9ca3af; border-radius: 8px; padding: 10px; cursor: pointer; }
     .analytics-consent-actions button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
     .analytics-settings { font: inherit; font-size: 13px; background: transparent; color: inherit; border: 0; text-decoration: underline; cursor: pointer; padding: 8px; }
+      #calculadora {scroll-margin-top:110px}
+    #calculadora h2 {margin:4px 0 16px}
+    .egg-grid {display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
+    .egg-grid fieldset {border:0;padding:0;margin:0;min-width:0}
+    .egg-grid legend,.egg-fields>label {display:block;font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+    .egg-step,.egg-options {display:flex;gap:8px}
+    .egg-fields,.egg-result {min-width:0}
+    .egg-step {margin-bottom:14px}
+    .egg-step button,.egg-step input,.egg-options span {border:1px solid #d7dce3;border-radius:11px;background:white;font:inherit;font-weight:750;text-align:center;color:#111827}
+    .egg-step button {width:48px;height:46px;font-size:22px;cursor:pointer;color:#c51e1e}
+    .egg-step button:disabled {color:#a1a1aa;cursor:default}
+    .egg-step input {flex:1;width:0;min-width:0;appearance:textfield;font-size:18px}
+    .egg-step input::-webkit-inner-spin-button {appearance:none}
+    .egg-options label {flex:1;position:relative;cursor:pointer}
+    .egg-options input {position:absolute;opacity:0}
+    .egg-options span {display:grid;align-content:center;padding:6px 2px;min-height:46px;box-sizing:border-box}
+    .egg-options input:focus-visible+span,.egg-step :focus-visible {outline:3px solid #155799;outline-offset:2px}
+    .egg-options input:checked+span {background:#d82020;color:white;border-color:#d82020}
+    .egg-result {background:#fff7ed;border:1px solid #f6dfc6;padding:18px;border-radius:16px;display:grid;gap:12px}
+    #estimate {font-size:clamp(20px,2.4vw,25px);line-height:1.25;font-weight:800}
+    #suggestion {font-size:15px;line-height:1.45}
+    #suggestion:empty {display:none}
+    #egg-order:not([hidden]) {display:block;text-align:center;background:#127443;color:white;text-decoration:none;border-radius:12px;padding:12px;font-weight:800}
+    #egg-order:hover {background:#105e38}
+    @media(max-width:720px){.egg-grid{grid-template-columns:1fr;gap:18px}.egg-result{padding:14px}}
   </style>
 </head>
 <body>
@@ -106,8 +131,121 @@
 <p class="commercial-note">Precios de productos sin despacho. Confirma stock antes de realizar tu pedido. <a href="/#precios">Ver catálogo y ofertas</a>.</p>
 <section class="seo-block card"><h2>¿Qué formato te conviene?</h2><div class="seo-cards">
 <article class="seo-product"><h3>Bandeja de 30 huevos</h3><p>Una alternativa para hogares que prefieren comprar en cantidades pequeñas.</p></article><article class="seo-product"><h3>Caja de 120 huevos</h3><p>Cuatro bandejas de 30 huevos. Una opción para familias que comparten la compra o consumen huevos con frecuencia.</p></article><article class="seo-product"><h3>Caja de 180 huevos</h3><p>Seis bandejas de 30 huevos. Una alternativa para familias grandes o pedidos compartidos.</p></article></div><p>Revisa los <a href="/#precios">precios y ofertas de huevos</a> antes de confirmar tu pedido. Consulta el stock por WhatsApp.</p></section>
-<section class="seo-block card"><h2>Calcula cuántos huevos necesitas</h2><p>Multiplica el consumo semanal de tu hogar por las semanas que deseas cubrir. Por ejemplo, si consumen 15 huevos por semana, una bandeja de 30 equivale a dos semanas de consumo. Considera también la fecha de duración y las indicaciones de conservación del producto al decidir la cantidad.</p></section>
-<section class="seo-block card"><h2>Compra con despacho coordinado</h2><p>El delivery tiene un valor fijo de $2.000 en Santiago. Indica tu comuna, dirección y formato por WhatsApp para confirmar disponibilidad, total y horario de entrega.</p><p>Consulta nuestras <a href="/zonas-de-despacho/">zonas de despacho</a> o las <a href="/preguntas-frecuentes/">preguntas frecuentes</a> antes de comprar.</p></section>
+<section class="seo-block card" id="calculadora" aria-labelledby="calc-title">
+  <h2 id="calc-title">Calcula cuántos huevos necesitas</h2>
+  <div class="egg-grid">
+    <div class="egg-fields">
+      <label for="people">Personas en casa</label>
+      <div class="egg-step">
+        <button type="button" aria-label="Quitar una persona">−</button>
+        <input type="number" id="people" min="1" max="100" value="4" inputmode="numeric" required>
+        <button type="button" aria-label="Agregar una persona">+</button>
+      </div>
+      <label for="daily">Huevos por persona al día</label>
+      <div class="egg-step">
+        <button type="button" aria-label="Restar un huevo">−</button>
+        <input type="number" id="daily" min="1" max="30" value="2" inputmode="numeric" required>
+        <button type="button" aria-label="Sumar un huevo">+</button>
+      </div>
+      <fieldset><legend>¿Para cuántas semanas?</legend>
+        <div class="egg-options">
+          <label><input type="radio" name="weeks" value="1" ><span>1</span></label>
+          <label><input type="radio" name="weeks" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="weeks" value="3" ><span>3</span></label>
+          <label><input type="radio" name="weeks" value="4" ><span>4</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="egg-result">
+      <div aria-live="polite" aria-atomic="true" id="estimate"></div>
+      <fieldset><legend>Elige el tamaño del huevo</legend>
+        <div class="egg-options">
+          <label><input type="radio" name="grade" value="Primera" checked><span>Primera <b id="first-price"></b></span></label>
+          <label><input type="radio" name="grade" value="Extra"><span>Extra <b id="extra-price"></b></span></label>
+        </div>
+      </fieldset>
+      <div id="suggestion" aria-live="polite" aria-atomic="true"></div>
+      <a id="egg-order" data-whatsapp-button="calculadora" target="_blank" rel="noopener" hidden>Pedir por WhatsApp</a>
+    </div>
+  </div>
+  <noscript>Activa JavaScript para calcular tu consumo o <a href="/#precios">consulta los precios</a>.</noscript>
+</section>
+<script>
+(() => {
+  const box = document.getElementById('calculadora');
+  const find = selector => box.querySelector(selector);
+  const people = find('#people'), daily = find('#daily'), order = find('#egg-order');
+  const money = n => '$' + Math.round(n).toLocaleString('es-CL');
+  // Cantidad de bandejas por formato y precio publicado en la portada.
+  const rates = {
+    Primera: [[6,47500],[4,33500],[1,8500]],
+    Extra: [[6,55000],[4,36500],[3,27000],[1,9500]]
+  };
+  const names = {1:['bandeja','bandejas'],3:['oferta','ofertas'],4:['caja','cajas'],6:['caja','cajas']};
+  // Cubrir el consumo con el mínimo de bandejas y luego minimizar su costo.
+  function plan(trays, grade) {
+    const costs = [0], choice = [];
+    for (let i=1; i<=trays; i++) {
+      costs[i] = Infinity;
+      for (const [size, price] of rates[grade]) {
+        if (size <= i && costs[i-size]+price < costs[i]) {
+          costs[i] = costs[i-size]+price;
+          choice[i] = size;
+        }
+      }
+    }
+    const counts = {};
+    for (let i=trays; i>0; i-=choice[i]) counts[choice[i]] = (counts[choice[i]] || 0)+1;
+    const packs = Object.keys(counts).reverse().map(size => {
+      const count = counts[size];
+      return count+' '+names[size][count===1?0:1]+' de '+size*30;
+    }).join(' + ');
+    return {price:costs[trays], packs};
+  }
+  let tracked = false;
+  function render(interacted) {
+    for (const input of [people,daily]) {
+      input.previousElementSibling.disabled = input.valueAsNumber <= Number(input.min);
+      input.nextElementSibling.disabled = input.valueAsNumber >= Number(input.max);
+    }
+    const invalid = [people,daily].find(input => !input.validity.valid);
+    if (invalid) {
+      find('#estimate').textContent = (invalid===people?'Personas':'Huevos por día')+': ingresa un número entero entre 1 y '+invalid.max+'.';
+      for (const id of ['#first-price','#extra-price','#suggestion']) find(id).textContent = '';
+      order.hidden = true;
+      order.removeAttribute('href');
+      return;
+    }
+    const days = 7*find('[name=weeks]:checked').value;
+    const eggs = people.valueAsNumber*daily.valueAsNumber*days;
+    const trays = Math.ceil(eggs/30);
+    const grade = find('[name=grade]:checked').value;
+    const options = {Primera:plan(trays,'Primera'),Extra:plan(trays,'Extra')};
+    const {price,packs} = options[grade];
+    find('#estimate').textContent = eggs+' huevos en '+days+' días';
+    find('#first-price').textContent = money(options.Primera.price);
+    find('#extra-price').textContent = money(options.Extra.price);
+    find('#suggestion').textContent = packs+' · '+trays*30+' huevos '+grade+' · '+money(price/(trays*30))+' c/u aprox. (sin envío)';
+    const message = '¡Hola! Quiero pedir '+packs+' ('+trays*30+' huevos '+grade+') por '+money(price)+' sin envío. ¿Tienen disponibilidad?';
+    order.href = 'https://wa.me/56958868848?text='+encodeURIComponent(message);
+    order.hidden = false;
+    if (interacted && !tracked) {
+      box.dispatchEvent(new Event('egg-calculation'));
+      tracked = true;
+    }
+  }
+  box.addEventListener('input', () => render(true));
+  box.querySelectorAll('.egg-step button').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = button.parentElement.querySelector('input');
+      if (button===input.previousElementSibling) input.stepDown();
+      else input.stepUp();
+      render(true);
+    });
+  });
+  render(false);
+})();
+</script>
 <section class="card seo-block commercial-help"><h2>¿Necesitas ayuda con tu pedido?</h2><p>Compra huevos de campo de color para tu hogar y recibe tu pedido en Santiago. Elige la cantidad que se ajuste al consumo de tu familia.</p><div class="commercial-cta"><a data-whatsapp-button="domicilio_pedido" class="btn btn-primary" href="https://wa.me/56958868848?text=Hola%2C%20quiero%20consultar%20por%20huevos%20a%20domicilio." target="_blank" rel="noopener">Pedir huevos por WhatsApp</a><a class="commercial-secondary" href="/#precios">Ver precios y ofertas vigentes</a></div></section>
 <footer class="card seo-block"><p><strong>El Pulento Huevo</strong> · Santiago, Chile · +56 9 5886 8848</p><nav class="seo-nav" aria-label="Navegación del pie de página"><a href="/">Inicio</a><a href="/huevos-a-domicilio/" aria-current="page">Huevos a domicilio</a><a href="/huevos-por-mayor/">Huevos por mayor</a><a href="/zonas-de-despacho/">Zonas de despacho</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/blog/">Blog</a></nav><button type="button" class="analytics-settings" id="analytics-settings">Preferencias de cookies</button></footer>
 </main>
@@ -191,6 +329,9 @@
         disableAnalytics();
         if (preference !== 'rejected') banner.hidden = false;
       }
+      document.getElementById('calculadora').addEventListener('egg-calculation', () => {
+        if (allowed && typeof window.gtag === 'function') window.gtag('event', 'calcular_huevos', {send_to: measurementId});
+      });
       document.addEventListener('click', event => {
         const link = event.target.closest?.('a[data-whatsapp-button]');
         if (!allowed || !link || typeof window.gtag !== 'function') return;
