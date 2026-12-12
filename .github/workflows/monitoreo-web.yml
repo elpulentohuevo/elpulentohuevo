@@ -35,7 +35,7 @@ jobs:
           GA = "G-S3J4Z0D8Z0"
           EXPECTED = set("portada oferta_90_extra bandeja_30_primera bandeja_30_extra delivery caja_120_primera caja_120_extra caja_180_primera caja_180_extra queso_250g queso_500g queso_1kg cotizacion_negocios pie_pagina".split())
           
-          NEW_PAGES = {"huevos-a-domicilio/":["domicilio_pedido","bandeja_30_primera","bandeja_30_extra","caja_120_primera","caja_120_extra","caja_180_primera","caja_180_extra"],"huevos-por-mayor/":["mayorista_cotizar"],"zonas-de-despacho/":["despacho_consultar"],"preguntas-frecuentes/":["faq_pedido"],"blog/":["blog_inicio"],"blog/cuanta-proteina-tiene-un-huevo/":["blog_proteina"],"blog/diferencias-huevos-primera-extra-super-extra/":["blog_calibres"],"blog/como-conservar-los-huevos/":["blog_conservacion"]}
+          NEW_PAGES = {"huevos-a-domicilio/":["calculadora","domicilio_pedido","bandeja_30_primera","bandeja_30_extra","caja_120_primera","caja_120_extra","caja_180_primera","caja_180_extra"],"huevos-por-mayor/":["mayorista_cotizar"],"zonas-de-despacho/":["despacho_consultar"],"preguntas-frecuentes/":["faq_pedido"],"blog/":["blog_inicio"],"blog/cuanta-proteina-tiene-un-huevo/":["blog_proteina"],"blog/diferencias-huevos-primera-extra-super-extra/":["blog_calibres"],"blog/como-conservar-los-huevos/":["blog_conservacion"]}
           
           class Page(HTMLParser):
               def __init__(self):
@@ -134,6 +134,8 @@ jobs:
                           if not (button or wa):
                               continue
                           ids.append(button)
+                          if path == "huevos-a-domicilio/" and button == "calculadora":
+                              continue  # El paso de navegador valida el enlace generado al calcular.
                           verify(url.scheme == "https" and url.netloc == "wa.me" and url.path == "/" + PHONE and not url.fragment, path + ": WhatsApp incorrecto " + str(button))
                           verify(bool(urllib.parse.parse_qs(url.query).get("text", [""])[0].strip()), path + ": mensaje de pedido ausente " + str(button))
                       verify(len(ids) == len(expected) and set(ids) == set(expected), path + ": identificadores WhatsApp incorrectos")
@@ -169,3 +171,28 @@ jobs:
                   print("::error::" + error.replace("\n", " "))
               raise SystemExit(1)
           PY
+      - name: Instalar Playwright para la prueba de navegador
+        run: python3 -m pip install playwright==1.55.0
+      - name: Comprobar pedido de la calculadora
+        shell: python
+        run: |
+          from shutil import which
+          from urllib.parse import parse_qs, urlsplit
+          from playwright.sync_api import sync_playwright, expect
+          
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(executable_path=which("google-chrome") or which("chromium"))
+              page = browser.new_page()
+              page.goto("https://www.elpulentohuevo.cl/huevos-a-domicilio/", wait_until="domcontentloaded")
+              calculator = page.locator("#calculadora")
+              order = calculator.locator('[data-whatsapp-button="calculadora"]')
+              expect(order).to_have_count(1)
+              expect(order).to_be_hidden()
+              calculator.locator("#people").fill("2")
+              calculator.locator("#daily").fill("1")
+              expect(order).to_be_visible()
+              link = urlsplit(order.get_attribute("href") or "")
+              assert (link.scheme, link.netloc, link.path) == ("https", "wa.me", "/56958868848"), "Número de WhatsApp incorrecto en la calculadora"
+              message = parse_qs(link.query).get("text", [""])[0]
+              assert "30 huevos Primera" in message, "Falta el pedido de 30 huevos Primera en el mensaje"
+              browser.close()
