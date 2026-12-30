@@ -2,6 +2,16 @@
 <html lang="es-CL">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Huevos a domicilio en Santiago | El Pulento Huevo</title>
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -62,6 +72,7 @@
     .analytics-consent a { color: #1d4ed8; text-decoration: underline; }
     .analytics-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .analytics-consent-actions button { flex: 1 1 135px; font: inherit; font-weight: 600; color: #1f2937; background: #f9fafb; border: 1px solid #9ca3af; border-radius: 8px; padding: 10px; cursor: pointer; }
+    .analytics-consent-actions #analytics-accept-all { background: #15803d; border-color: #15803d; color: #fff; }
     .analytics-consent-actions button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
     .analytics-settings { font: inherit; font-size: 13px; background: transparent; color: inherit; border: 0; text-decoration: underline; cursor: pointer; padding: 8px; }
     .calculator-catalog-link { display: inline-flex; align-items: center; min-height: 44px; color: #14532d; font-size: 15px; font-weight: 700; text-underline-offset: 3px; }
@@ -540,102 +551,16 @@
     </section>
   </main>
 
-  <aside class="analytics-consent" id="analytics-consent" aria-label="Preferencias de cookies de estadísticas" hidden>
-    <p><strong>Cookies de estadísticas</strong></p>
-    <p>Con tu permiso, usamos Google Analytics para conocer las visitas y los clics de pedido. Puedes rechazar estas cookies y comprar normalmente. <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</p>
+  <aside class="analytics-consent" id="analytics-consent" aria-label="Preferencias de cookies" hidden>
+    <p><strong>Preferencias de cookies</strong></p>
+    <p>Con tu permiso, usamos Google Analytics para medir visitas y clics de pedido, y Google Ads para medir conversiones, atribuir pedidos a anuncios y personalizar publicidad. Puedes aceptar solo las estadísticas o rechazar las cookies opcionales y comprar normalmente. Si no autorizas publicidad, Google puede recibir señales limitadas de medición sin cookies publicitarias mientras las etiquetas estén activas. Cambia tu elección en «Preferencias de cookies». <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</p>
     <div class="analytics-consent-actions">
-      <button type="button" id="analytics-reject">Rechazar</button>
-      <button type="button" id="analytics-accept">Aceptar estadísticas</button>
+      <button type="button" id="analytics-reject">Rechazar opcionales</button>
+      <button type="button" id="analytics-accept">Solo estadísticas</button>
+      <button type="button" id="analytics-accept-all">Aceptar todas</button>
     </div>
   </aside>
-  <script>
-    (() => {
-      'use strict';
-      const measurementId = 'G-S3J4Z0D8Z0';
-      const preferenceKey = 'elpulentohuevo_analytics_v1';
-      const banner = document.getElementById('analytics-consent');
-      const settings = document.getElementById('analytics-settings');
-      const accept = document.getElementById('analytics-accept');
-      const reject = document.getElementById('analytics-reject');
-      let allowed = false;
-      let started = false;
-      function readPreference() {
-        try { return localStorage.getItem(preferenceKey); } catch (_) { return null; }
-      }
-      function savePreference(value) {
-        try { localStorage.setItem(preferenceKey, value); } catch (_) {}
-      }
-      function enableAnalytics() {
-        allowed = true;
-        window['ga-disable-' + measurementId] = false;
-        if (started) {
-          window.gtag('consent', 'update', { analytics_storage: 'granted' });
-          window.gtag('event', 'page_view', { send_to: measurementId });
-          return;
-        }
-        started = true;
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { window.dataLayer.push(arguments); };
-        window.gtag('consent', 'default', {
-          analytics_storage: 'granted', ad_storage: 'denied',
-          ad_user_data: 'denied', ad_personalization: 'denied'
-        });
-        window.gtag('js', new Date());
-        window.gtag('config', measurementId, {
-          allow_google_signals: false, allow_ad_personalization_signals: false
-        });
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-        document.head.appendChild(script);
-
-        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        const container = document.createElement('script');
-        container.async = true;
-        container.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WR3Z5L5Z';
-        document.head.appendChild(container);
-      }
-      function disableAnalytics() {
-        allowed = false;
-        window['ga-disable-' + measurementId] = true;
-        if (started) window.gtag('consent', 'update', { analytics_storage: 'denied' });
-        try {
-          const names = document.cookie.split(';').map(c => c.split('=')[0].trim())
-            .filter(name => name === '_ga' || name.startsWith('_ga_'));
-          for (const name of names) {
-            document.cookie = name + '=; Max-Age=0; path=/';
-            document.cookie = name + '=; Max-Age=0; path=/; domain=elpulentohuevo.cl';
-            document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
-          }
-        } catch (_) {}
-      }
-      function setPreference(value) {
-        const wasAllowed = allowed;
-        savePreference(value);
-        if (value === 'accepted') {
-          if (!wasAllowed) enableAnalytics();
-        } else disableAnalytics();
-        banner.hidden = true;
-      }
-      accept.addEventListener('click', () => setPreference('accepted'));
-      reject.addEventListener('click', () => setPreference('rejected'));
-      settings.addEventListener('click', () => { banner.hidden = false; reject.focus(); });
-      const preference = readPreference();
-      if (preference === 'accepted') enableAnalytics();
-      else {
-        disableAnalytics();
-        if (preference !== 'rejected') banner.hidden = false;
-      }
-      document.addEventListener('click', event => {
-        const link = event.target.closest?.('a[data-whatsapp-button]');
-        if (!allowed || !link || typeof window.gtag !== 'function') return;
-        window.gtag('event', 'whatsapp_click', {
-          send_to: measurementId,
-          button_id: link.dataset.whatsappButton
-        });
-      });
-    })();
-  </script>
+  <script src="/consent-v2.js"></script>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
