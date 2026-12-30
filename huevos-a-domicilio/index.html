@@ -30,13 +30,16 @@
   <link rel="stylesheet" href="/commercial-v1.css">
   <style>
     .analytics-consent[hidden] { display: none; }
-    .analytics-consent { position: fixed; z-index: 1000; bottom: 12px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100% - 24px)); box-sizing: border-box; background: #fff; border: 1px solid #d1d5db; border-radius: 14px; padding: 12px 14px; box-shadow: 0 5px 24px #0002; color: #1f2937; font-size: 14px; }
-    .analytics-consent p { margin: 0 0 8px; line-height: 1.4; }
+    .analytics-consent { position: fixed; z-index: 1000; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; width: min(460px, calc(100% - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 18px #0002; color: #1f2937; font-size: 13px; }
+    .analytics-consent p { margin: 0 0 5px; line-height: 1.4; }
     .analytics-consent a { color: #1d4ed8; text-decoration: underline; }
-    .analytics-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .analytics-consent-actions button { flex: 1 1 135px; font: inherit; font-weight: 600; color: #1f2937; background: #f9fafb; border: 1px solid #9ca3af; border-radius: 8px; padding: 10px; cursor: pointer; }
+    .analytics-consent details { margin: 0 0 8px; }
+    .analytics-consent summary { width: fit-content; color: #1d4ed8; font-size: 12px; text-decoration: underline; cursor: pointer; }
+    .analytics-consent details p { margin: 6px 0 0; font-size: 12px; }
+    .analytics-consent-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .analytics-consent-actions button { min-width: 0; min-height: 40px; font: inherit; font-size: 12px; line-height: 1.2; font-weight: 600; color: #1f2937; background: #f9fafb; border: 1px solid #9ca3af; border-radius: 8px; padding: 7px 5px; cursor: pointer; }
     .analytics-consent-actions #analytics-accept-all { background: #15803d; border-color: #15803d; color: #fff; }
-    .analytics-consent-actions button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+    .analytics-consent summary:focus-visible, .analytics-consent-actions button:focus-visible, .analytics-settings:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
     .analytics-settings { font: inherit; font-size: 13px; background: transparent; color: inherit; border: 0; text-decoration: underline; cursor: pointer; padding: 8px; }
       #calculadora {scroll-margin-top:110px}
     #calculadora h2 {margin:4px 0 16px}
@@ -275,9 +278,13 @@
 </main>
   <aside class="analytics-consent" id="analytics-consent" aria-label="Preferencias de cookies" hidden>
     <p><strong>Preferencias de cookies</strong></p>
-    <p>Con tu permiso, usamos Google Analytics para medir visitas y clics de pedido, y Google Ads para medir conversiones, atribuir pedidos a anuncios y personalizar publicidad. Puedes aceptar solo las estadísticas o rechazar las cookies opcionales y comprar normalmente. Si no autorizas publicidad, Google puede recibir señales limitadas de medición sin cookies publicitarias mientras las etiquetas estén activas. Cambia tu elección en «Preferencias de cookies». <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</p>
+    <p>Usamos cookies de Google para medir visitas y clics de pedido y personalizar publicidad. Puedes rechazarlas y comprar normalmente.</p>
+    <details>
+      <summary>Más información</summary>
+      <p>Google Analytics mide visitas y clics de pedido. Google Ads mide conversiones, atribuye clics de pedido a anuncios y permite personalizar publicidad. Si no autorizas publicidad, Google puede recibir señales limitadas de medición sin cookies publicitarias mientras las etiquetas estén activas. Puedes cambiar tu elección en «Preferencias de cookies», al pie de página. <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a>.</p>
+    </details>
     <div class="analytics-consent-actions">
-      <button type="button" id="analytics-reject">Rechazar opcionales</button>
+      <button type="button" id="analytics-reject">Rechazar</button>
       <button type="button" id="analytics-accept">Solo estadísticas</button>
       <button type="button" id="analytics-accept-all">Aceptar todas</button>
     </div>
